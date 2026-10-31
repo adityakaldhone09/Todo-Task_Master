@@ -125,6 +125,24 @@ npm run build
 ```
 The optimized bundle will be compiled into the `dist/` directory.
 
+## Deploy to Vercel
+
+1. Push the repository to GitHub and import it from **Add New Project** in Vercel.
+2. Select **Vite** as the framework preset.
+3. Use `npm run build` as the build command and `dist` as the output directory. Vercel will install dependencies with npm using the committed `package-lock.json`.
+4. Deploy the project. The included `vercel.json` sends app routes to `index.html` so direct links and refreshes work.
+
+TaskFlow currently stores tasks, categories, and theme preferences in the browser's LocalStorage. No backend or Vercel environment variables are required. Data is specific to each browser and device and does not synchronize between them. `.env.example` is provided for future environment-specific settings; never commit real `.env` files or private keys.
+
+To test the production build locally, run:
+
+```bash
+npm run build
+npm run preview
+```
+
+The preview server is for local verification only; it does not represent a completed Vercel deployment.
+
 ---
 
 ## Future Backend Compatibility
