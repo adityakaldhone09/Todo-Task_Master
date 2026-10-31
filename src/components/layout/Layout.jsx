@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
@@ -92,13 +92,21 @@ export default function Layout() {
 
         <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           <div className="max-w-6xl mx-auto">
-            <Outlet
-              context={{
-                onOpenNewTask: handleOpenNewTask,
-                onEditTask: handleEditTask,
-                onDeleteTask: handleDeletePrompt,
-              }}
-            />
+            <Suspense
+              fallback={
+                <div className="flex min-h-[40vh] items-center justify-center text-sm text-slate-500 dark:text-slate-400" role="status">
+                  Loading page...
+                </div>
+              }
+            >
+              <Outlet
+                context={{
+                  onOpenNewTask: handleOpenNewTask,
+                  onEditTask: handleEditTask,
+                  onDeleteTask: handleDeletePrompt,
+                }}
+              />
+            </Suspense>
           </div>
         </main>
       </div>

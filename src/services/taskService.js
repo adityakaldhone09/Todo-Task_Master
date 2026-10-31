@@ -2,8 +2,59 @@
  * Task Service Layer
  * Abstracts data access (currently LocalStorage, easily swappable with REST/GraphQL API)
  */
-import { STORAGE_KEYS, DEFAULT_CATEGORIES } from '../utils/constants';
+import { PRIORITIES, STORAGE_KEYS, DEFAULT_CATEGORIES } from '../utils/constants';
 import { getSampleTasks } from '../utils/taskUtils';
+
+const validPriorities = Object.values(PRIORITIES);
+
+function normalizeTask(task) {
+  if (
+    !task ||
+    typeof task !== 'object' ||
+    Array.isArray(task) ||
+    typeof task.id !== 'string' ||
+    !task.id.trim() ||
+    typeof task.title !== 'string' ||
+    !task.title.trim()
+  ) {
+    return null;
+  }
+
+  return {
+    ...task,
+    completed: task.completed === true,
+    description: typeof task.description === 'string' ? task.description : '',
+    priority: validPriorities.includes(task.priority) ? task.priority : PRIORITIES.MEDIUM,
+    category: typeof task.category === 'string' ? task.category : 'personal',
+    tags: Array.isArray(task.tags) ? task.tags.filter((tag) => typeof tag === 'string') : [],
+    dueDate: typeof task.dueDate === 'string' ? task.dueDate : '',
+    dueTime: typeof task.dueTime === 'string' ? task.dueTime : '',
+    reminder: task.reminder === true,
+    createdAt: typeof task.createdAt === 'string' ? task.createdAt : '',
+    updatedAt: typeof task.updatedAt === 'string' ? task.updatedAt : '',
+  };
+}
+
+function normalizeCategory(category) {
+  if (
+    !category ||
+    typeof category !== 'object' ||
+    Array.isArray(category) ||
+    typeof category.id !== 'string' ||
+    !category.id.trim() ||
+    typeof category.name !== 'string' ||
+    !category.name.trim()
+  ) {
+    return null;
+  }
+
+  return {
+    ...category,
+    icon: typeof category.icon === 'string' ? category.icon : 'Folder',
+    color: typeof category.color === 'string' ? category.color : '#64748b',
+    bgColor: typeof category.bgColor === 'string' ? category.bgColor : '',
+  };
+}
 
 export const taskService = {
   /**
@@ -21,12 +72,21 @@ export const taskService = {
       const parsed = JSON.parse(data);
       if (!Array.isArray(parsed)) {
         console.warn('Malformed tasks data in LocalStorage, resetting to default');
-        return getSampleTasks();
+        const initialTasks = getSampleTasks();
+        this.saveTasks(initialTasks);
+        return initialTasks;
       }
-      return parsed;
+      const tasks = parsed.map(normalizeTask).filter(Boolean);
+      if (tasks.length !== parsed.length) {
+        console.warn('Invalid tasks in LocalStorage were ignored');
+        this.saveTasks(tasks);
+      }
+      return tasks;
     } catch (error) {
       console.error('Failed to read tasks from storage:', error);
-      return getSampleTasks();
+      const initialTasks = getSampleTasks();
+      this.saveTasks(initialTasks);
+      return initialTasks;
     }
   },
 
@@ -54,12 +114,24 @@ export const taskService = {
         return DEFAULT_CATEGORIES;
       }
       const parsed = JSON.parse(data);
-      if (!Array.isArray(parsed) || parsed.length === 0) {
+      if (!Array.isArray(parsed)) {
+        console.warn('Malformed categories data in LocalStorage, resetting to defaults');
+        this.saveCategories(DEFAULT_CATEGORIES);
         return DEFAULT_CATEGORIES;
       }
-      return parsed;
+      const categories = parsed.map(normalizeCategory).filter(Boolean);
+      if (categories.length === 0) {
+        this.saveCategories(DEFAULT_CATEGORIES);
+        return DEFAULT_CATEGORIES;
+      }
+      if (categories.length !== parsed.length) {
+        console.warn('Invalid categories in LocalStorage were ignored');
+        this.saveCategories(categories);
+      }
+      return categories;
     } catch (error) {
       console.error('Failed to read categories from storage:', error);
+      this.saveCategories(DEFAULT_CATEGORIES);
       return DEFAULT_CATEGORIES;
     }
   },
@@ -89,7 +161,8 @@ export const taskService = {
       // Respect system preference
       const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       return prefersDark ? 'dark' : 'light';
-    } catch {
+    } catch (error) {
+      console.error('Failed to read theme preference:', error);
       return 'light';
     }
   },
