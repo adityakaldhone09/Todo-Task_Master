@@ -74,12 +74,13 @@ export default function Header({
           type="button"
           onClick={onToggleTheme}
           className="lg:hidden p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-800 transition-all duration-300 hover:rotate-45 active:scale-90 cursor-pointer"
-          aria-label="Toggle dark mode"
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={theme === 'dark'}
         >
           {theme === 'dark' ? (
-            <Sun className="w-4 h-4 text-amber-400 animate-pop-in" />
+            <Moon className="w-4 h-4 text-brand-400 animate-pop-in" />
           ) : (
-            <Moon className="w-4 h-4 text-slate-600 animate-pop-in" />
+            <Sun className="w-4 h-4 text-amber-500 animate-pop-in" />
           )}
         </button>
 

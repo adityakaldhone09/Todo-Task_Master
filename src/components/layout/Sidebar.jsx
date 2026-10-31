@@ -93,13 +93,14 @@ export default function Sidebar({
           type="button"
           onClick={onToggleTheme}
           className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-750 transition-all duration-300 hover:rotate-45 active:scale-90 cursor-pointer"
-          title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-          aria-label="Toggle dark mode"
+          title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          aria-pressed={theme === 'dark'}
         >
           {theme === 'dark' ? (
-            <Sun className="w-4 h-4 text-amber-400 animate-pop-in" />
+            <Moon className="w-4 h-4 text-brand-400 animate-pop-in" />
           ) : (
-            <Moon className="w-4 h-4 text-slate-600 animate-pop-in" />
+            <Sun className="w-4 h-4 text-amber-500 animate-pop-in" />
           )}
         </button>
       </div>

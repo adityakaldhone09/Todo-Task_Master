@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useLayoutEffect, useMemo, useCallback } from 'react';
 import confetti from 'canvas-confetti';
 import { taskService } from '../services/taskService';
 import { STATUS_FILTERS, SORT_OPTIONS, DEFAULT_CATEGORIES } from '../utils/constants';
@@ -12,7 +12,7 @@ export function TaskProvider({ children }) {
 
   const [tasks, setTasks] = useState([]);
   const [categories, setCategories] = useState(DEFAULT_CATEGORIES);
-  const [theme, setTheme] = useState('light');
+  const [theme, setTheme] = useState(() => taskService.getTheme());
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Filter & Search states
@@ -30,18 +30,9 @@ export function TaskProvider({ children }) {
       try {
         const loadedTasks = await taskService.getTasks();
         const loadedCats = await taskService.getCategories();
-        const initialTheme = taskService.getTheme();
 
         setTasks(loadedTasks);
         setCategories(loadedCats);
-        setTheme(initialTheme);
-
-        // Apply theme class to HTML element
-        if (initialTheme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
       } catch (err) {
         console.error('Initialization error:', err);
       } finally {
@@ -51,19 +42,20 @@ export function TaskProvider({ children }) {
     init();
   }, []);
 
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    document.documentElement.dataset.theme = theme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', theme === 'dark' ? '#0f172a' : '#f8fafc');
+  }, [theme]);
+
   // Theme switcher
   const toggleTheme = useCallback(() => {
-    setTheme((prevTheme) => {
-      const next = prevTheme === 'dark' ? 'light' : 'dark';
-      taskService.saveTheme(next);
-      if (next === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      return next;
-    });
-  }, []);
+    const next = theme === 'dark' ? 'light' : 'dark';
+    taskService.saveTheme(next);
+    setTheme(next);
+  }, [theme]);
 
   // Helper to persist tasks
   const persistTasks = useCallback((updatedTasks) => {
