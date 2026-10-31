@@ -30,7 +30,7 @@ export default function TaskFilters({
           value={filters.search}
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search tasks by title, description, category, or #tags..."
-          className="w-full pl-10 pr-9 py-2.5 bg-slate-50 dark:bg-dark-900/60 border border-slate-200/80 dark:border-slate-700/80 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
+          className="w-full pl-10 pr-9 py-2.5 bg-white dark:bg-dark-800 border border-slate-200/80 dark:border-slate-700/80 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all"
         />
         {filters.search && (
           <button
@@ -78,7 +78,7 @@ export default function TaskFilters({
           <select
             value={filters.category}
             onChange={(e) => onCategoryChange(e.target.value)}
-            className="px-2.5 py-1.5 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer capitalize"
+            className="px-2.5 py-1.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer capitalize"
           >
             <option value="all">All Categories</option>
             {categories.map((c) => (
@@ -95,7 +95,7 @@ export default function TaskFilters({
           <select
             value={filters.priority}
             onChange={(e) => onPriorityChange(e.target.value)}
-            className="px-2.5 py-1.5 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer capitalize"
+            className="px-2.5 py-1.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer capitalize"
           >
             <option value="all">All Priorities</option>
             {Object.values(PRIORITIES).map((p) => (
@@ -113,7 +113,7 @@ export default function TaskFilters({
           <select
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value)}
-            className="px-2.5 py-1.5 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer"
+            className="px-2.5 py-1.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer"
           >
             <option value={SORT_OPTIONS.NEWEST}>Newest First</option>
             <option value={SORT_OPTIONS.OLDEST}>Oldest First</option>

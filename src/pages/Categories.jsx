@@ -190,7 +190,7 @@ export default function Categories() {
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Health & Fitness"
               maxLength={30}
-              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+              className="w-full px-3.5 py-2.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
               autoFocus
             />
             {error && (

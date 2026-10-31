@@ -75,7 +75,7 @@ export default function TaskCard({
             <p
               className={`text-xs leading-relaxed break-words line-clamp-2 transition-colors duration-200 ${
                 task.completed
-                  ? 'text-slate-400 dark:text-slate-600 line-through'
+                  ? 'text-slate-500 dark:text-slate-400 line-through'
                   : 'text-slate-600 dark:text-slate-400'
               }`}
             >

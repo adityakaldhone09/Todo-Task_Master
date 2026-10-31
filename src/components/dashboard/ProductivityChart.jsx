@@ -130,7 +130,7 @@ export default function ProductivityChart({ productivity, completionRate }) {
                     {item.completed} done ({item.percentage}%)
                   </span>
                 ) : (
-                  <span className="text-slate-400 dark:text-slate-600">0 done</span>
+                  <span className="text-slate-400 dark:text-slate-400">0 done</span>
                 )}
               </div>
             </div>

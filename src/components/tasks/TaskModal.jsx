@@ -131,7 +131,7 @@ export default function TaskModal({
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Complete React project documentation"
             maxLength={150}
-            className={`w-full px-3.5 py-2.5 bg-slate-50 dark:bg-dark-900/60 border rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
+            className={`w-full px-3.5 py-2.5 bg-white dark:bg-dark-800 border rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 transition-all ${
               errors.title
                 ? 'border-rose-400 focus:ring-rose-500/20'
                 : 'border-slate-200 dark:border-slate-700/80 focus:ring-brand-500/20 focus:border-brand-500'
@@ -163,7 +163,7 @@ export default function TaskModal({
             placeholder="Add relevant notes, links, or implementation details..."
             rows={3}
             maxLength={500}
-            className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all resize-none text-sm"
+            className="w-full px-3.5 py-2.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-all resize-none text-sm"
           />
           {errors.description && (
             <p className="flex items-center gap-1.5 mt-1.5 text-xs text-rose-500 font-medium">
@@ -213,7 +213,7 @@ export default function TaskModal({
                 id="task-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3.5 py-2 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 capitalize appearance-none cursor-pointer"
+                className="w-full px-3.5 py-2 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 capitalize appearance-none cursor-pointer"
               >
                 {categories.map((cat) => (
                   <option key={cat.id} value={cat.id} className="dark:bg-dark-850">
@@ -273,7 +273,7 @@ export default function TaskModal({
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full pl-9 pr-3.5 py-2 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+                className="w-full pl-9 pr-3.5 py-2 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
               />
               <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
@@ -284,7 +284,7 @@ export default function TaskModal({
                 value={dueTime}
                 onChange={(e) => setDueTime(e.target.value)}
                 placeholder="Due time"
-                className="w-full pl-9 pr-3.5 py-2 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
+                className="w-full pl-9 pr-3.5 py-2 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500"
               />
               <Clock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
@@ -292,7 +292,7 @@ export default function TaskModal({
         </div>
 
         {/* Reminder Toggle */}
-        <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-dark-900/60 border border-slate-200/80 dark:border-slate-800">
+        <div className="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-dark-800 border border-slate-200/80 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
             <Bell className={`w-4 h-4 ${reminder ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400'}`} />
             <div>
@@ -326,7 +326,7 @@ export default function TaskModal({
           <label className="block text-sm font-semibold text-slate-800 dark:text-slate-200 mb-1.5">
             Tags
           </label>
-          <div className="flex items-center gap-2 pl-3 pr-2 py-1.5 bg-slate-50 dark:bg-dark-900/60 border border-slate-200 dark:border-slate-700/80 rounded-xl focus-within:ring-2 focus-within:ring-brand-500/20 focus-within:border-brand-500 transition-all">
+          <div className="flex items-center gap-2 pl-3 pr-2 py-1.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl focus-within:ring-2 focus-within:ring-brand-500/20 focus-within:border-brand-500 transition-all">
             <Tag className="w-4 h-4 text-slate-400 shrink-0" />
             <input
               type="text"
