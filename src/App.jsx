@@ -1,17 +1,16 @@
-import React from 'react';
+import React, { lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ToastProvider } from './context/ToastContext';
 import { TaskProvider } from './context/TaskContext';
 import Layout from './components/layout/Layout';
 
-// Pages
-import Dashboard from './pages/Dashboard';
-import Tasks from './pages/Tasks';
-import Today from './pages/Today';
-import Upcoming from './pages/Upcoming';
-import Completed from './pages/Completed';
-import Categories from './pages/Categories';
-import NotFound from './pages/NotFound';
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Tasks = lazy(() => import('./pages/Tasks'));
+const Today = lazy(() => import('./pages/Today'));
+const Upcoming = lazy(() => import('./pages/Upcoming'));
+const Completed = lazy(() => import('./pages/Completed'));
+const Categories = lazy(() => import('./pages/Categories'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
   return (
