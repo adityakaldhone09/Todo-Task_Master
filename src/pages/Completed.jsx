@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useOutletContext } from 'react-router-dom';
+import { useOutletContext, useNavigate } from 'react-router-dom';
 import { useTasks } from '../hooks/useTasks';
 import TaskCard from '../components/tasks/TaskCard';
 import EmptyState from '../components/common/EmptyState';
@@ -7,6 +7,7 @@ import ConfirmDialog from '../components/common/ConfirmDialog';
 import { CheckCircle2, Trash2 } from 'lucide-react';
 
 export default function Completed() {
+  const navigate = useNavigate();
   const { tasks, toggleTask, restoreTask, clearCompleted, getCategoryById } = useTasks();
   const { onEditTask, onDeleteTask } = useOutletContext();
   const [isClearModalOpen, setIsClearModalOpen] = useState(false);
@@ -47,7 +48,7 @@ export default function Completed() {
           title="No completed tasks yet"
           description="Complete items by clicking the checkbox on any task card."
           actionLabel="View All Tasks"
-          onAction={() => window.location.assign('/tasks')}
+          onAction={() => navigate('/tasks')}
         />
       ) : (
         <div className="space-y-2.5">

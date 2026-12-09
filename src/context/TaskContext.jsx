@@ -58,16 +58,30 @@ export function TaskProvider({ children }) {
   }, [theme]);
 
   // Helper to persist tasks
-  const persistTasks = useCallback((updatedTasks) => {
-    setTasks(updatedTasks);
-    taskService.saveTasks(updatedTasks);
-  }, []);
+  const persistTasks = useCallback(
+    (updatedTasks) => {
+      setTasks(updatedTasks);
+      taskService.saveTasks(updatedTasks).then((ok) => {
+        if (!ok) {
+          toast.error('Storage is full or unavailable. Changes may not be saved.');
+        }
+      });
+    },
+    [toast]
+  );
 
   // Helper to persist categories
-  const persistCategories = useCallback((updatedCats) => {
-    setCategories(updatedCats);
-    taskService.saveCategories(updatedCats);
-  }, []);
+  const persistCategories = useCallback(
+    (updatedCats) => {
+      setCategories(updatedCats);
+      taskService.saveCategories(updatedCats).then((ok) => {
+        if (!ok) {
+          toast.error('Storage is full or unavailable. Category changes may not be saved.');
+        }
+      });
+    },
+    [toast]
+  );
 
   // Task Operations
   const addTask = useCallback(
@@ -161,16 +175,19 @@ export function TaskProvider({ children }) {
         persistTasks(updated);
 
         if (isNowCompleted) {
-          // Play celebratory confetti
-          try {
-            confetti({
-              particleCount: 60,
-              spread: 60,
-              origin: { y: 0.8 },
-              colors: ['#3553eb', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'],
-            });
-          } catch {
-            // canvas confetti fallback
+          // Play celebratory confetti unless user prefers reduced motion
+          const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          if (!prefersReducedMotion) {
+            try {
+              confetti({
+                particleCount: 60,
+                spread: 60,
+                origin: { y: 0.8 },
+                colors: ['#3553eb', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'],
+              });
+            } catch {
+              // canvas confetti fallback
+            }
           }
           toast.success('Task completed');
         } else {
@@ -215,7 +232,11 @@ export function TaskProvider({ children }) {
   const addCategory = useCallback(
     (categoryData) => {
       try {
-        const id = (categoryData.name || '').toLowerCase().replace(/[^a-z0-9]/g, '-') || `cat-${Date.now()}`;
+        const slug = (categoryData.name || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-+|-+$/g, '');
+        const id = slug || `cat-${Date.now()}`;
         
         // Prevent duplicate IDs
         if (categories.some((c) => c.id === id)) {

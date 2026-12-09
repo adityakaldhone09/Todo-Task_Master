@@ -45,7 +45,11 @@ export default function TaskCard({
               ? 'border-rose-400 dark:border-rose-600 hover:border-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30'
               : 'border-slate-300 dark:border-slate-600 hover:border-brand-500 hover:bg-brand-50/40 dark:hover:bg-brand-950/30'
           }`}
-          aria-label={task.completed ? 'Mark task as incomplete' : 'Mark task as complete'}
+          aria-label={
+            task.completed
+              ? `Mark "${task.title}" as incomplete`
+              : `Mark "${task.title}" as complete`
+          }
         >
           {task.completed && <Check className="w-3.5 h-3.5 stroke-[3] animate-pop-in" />}
         </button>
@@ -85,17 +89,13 @@ export default function TaskCard({
 
           {/* Badges row: Priority, Category, Due Date, Tags */}
           <div className="flex items-center flex-wrap gap-2 pt-1 text-xs">
-            <div className="hover:scale-105 active:scale-95 transition-transform duration-150">
-              <PriorityBadge priority={task.priority} />
-            </div>
+            <PriorityBadge priority={task.priority} />
 
             {category && (
-              <div className="hover:scale-105 active:scale-95 transition-transform duration-150">
-                <CategoryBadge
-                  category={category}
-                  icon={getCategoryIcon(category.icon, 'w-3 h-3')}
-                />
-              </div>
+              <CategoryBadge
+                category={category}
+                icon={getCategoryIcon(category.icon, 'w-3 h-3')}
+              />
             )}
 
             {task.dueDate && (
@@ -121,11 +121,7 @@ export default function TaskCard({
             )}
 
             {Array.isArray(task.tags) &&
-              task.tags.map((tag) => (
-                <div key={tag} className="hover:scale-105 active:scale-95 transition-transform duration-150">
-                  <TagBadge tag={tag} />
-                </div>
-              ))}
+              task.tags.map((tag) => <TagBadge key={tag} tag={tag} />)}
           </div>
         </div>
       </div>

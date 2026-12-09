@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Plus, Sparkles } from 'lucide-react';
 import { PRIORITIES } from '../../utils/constants';
 import { getTodayDateString } from '../../utils/dateUtils';
@@ -8,6 +8,12 @@ export default function QuickAddTask({ onAdd, categories = [] }) {
   const [priority, setPriority] = useState(PRIORITIES.MEDIUM);
   const [category, setCategory] = useState(categories[0]?.id || 'personal');
   const [isFocused, setIsFocused] = useState(false);
+
+  useEffect(() => {
+    if (categories.length > 0 && !categories.some((c) => c.id === category)) {
+      setCategory(categories[0].id);
+    }
+  }, [categories, category]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
