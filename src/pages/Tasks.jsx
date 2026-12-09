@@ -1,5 +1,5 @@
 import React, { useMemo, useEffect } from 'react';
-import { useSearchParams, useOutletContext } from 'react-router-dom';
+import { useSearchParams, useOutletContext, useLocation } from 'react-router-dom';
 import { useTasks } from '../hooks/useTasks';
 import TaskFilters from '../components/tasks/TaskFilters';
 import TaskList from '../components/tasks/TaskList';
@@ -7,6 +7,7 @@ import { filterTasks, sortTasks } from '../utils/taskUtils';
 
 export default function Tasks() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const location = useLocation();
   const { onOpenNewTask, onEditTask, onDeleteTask } = useOutletContext();
 
   const {
@@ -32,6 +33,15 @@ export default function Tasks() {
       setCategoryFilter(catParam);
     }
   }, [searchParams, setCategoryFilter]);
+
+  // Focus search input when navigated via "/" shortcut
+  useEffect(() => {
+    if (location.state?.focusSearch) {
+      requestAnimationFrame(() => {
+        document.getElementById('tasks-search-input')?.focus();
+      });
+    }
+  }, [location.state]);
 
   // Filtered and sorted tasks
   const processedTasks = useMemo(() => {

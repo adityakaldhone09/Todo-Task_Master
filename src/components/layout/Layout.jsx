@@ -1,5 +1,5 @@
-import React, { Suspense, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import React, { Suspense, useState, useEffect } from 'react';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Header from './Header';
 import MobileMenu from './MobileMenu';
@@ -24,6 +24,38 @@ export default function Layout() {
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [deletingTask, setDeletingTask] = useState(null);
+
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Global "/" shortcut to focus task search
+  useEffect(() => {
+    const handleGlobalKeyDown = (e) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (isTaskModalOpen || Boolean(deletingTask) || isMobileMenuOpen) return;
+
+      const target = e.target;
+      const tagName = target?.tagName?.toLowerCase();
+      if (
+        tagName === 'input' ||
+        tagName === 'textarea' ||
+        tagName === 'select' ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      if (location.pathname !== '/tasks') {
+        navigate('/tasks', { state: { focusSearch: true } });
+      } else {
+        document.getElementById('tasks-search-input')?.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleGlobalKeyDown);
+    return () => document.removeEventListener('keydown', handleGlobalKeyDown);
+  }, [isTaskModalOpen, deletingTask, isMobileMenuOpen, location.pathname, navigate]);
 
   // Global triggers
   const handleOpenNewTask = () => {
