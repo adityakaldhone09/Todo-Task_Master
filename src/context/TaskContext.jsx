@@ -184,6 +184,7 @@ export function TaskProvider({ children }) {
                 spread: 60,
                 origin: { y: 0.8 },
                 colors: ['#3553eb', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6'],
+                disableForReducedMotion: true,
               });
             } catch {
               // canvas confetti fallback

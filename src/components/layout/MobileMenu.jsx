@@ -108,14 +108,14 @@ export default function MobileMenu({
             <button
               type="button"
               onClick={onToggleTheme}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-750 transition-all duration-300 hover:rotate-45 active:scale-90"
+              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-700/60 transition-colors duration-150 active:scale-95"
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               aria-pressed={theme === 'dark'}
             >
               {theme === 'dark' ? (
-                <Moon className="w-4 h-4 text-brand-400 animate-pop-in" />
+                <Moon className="w-4 h-4 text-brand-400" />
               ) : (
-                <Sun className="w-4 h-4 text-amber-500 animate-pop-in" />
+                <Sun className="w-4 h-4 text-amber-500" />
               )}
             </button>
             <button

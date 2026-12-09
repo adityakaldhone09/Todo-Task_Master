@@ -115,7 +115,7 @@ export default function Modal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-700/60 rounded-xl transition-all duration-200 hover:rotate-90 hover:scale-110 active:scale-90 cursor-pointer"
+            className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-700/60 rounded-xl transition-colors duration-150 active:scale-95 cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-5 h-5" />

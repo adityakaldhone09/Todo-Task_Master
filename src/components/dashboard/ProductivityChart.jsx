@@ -22,7 +22,7 @@ export default function ProductivityChart({ productivity, completionRate }) {
 
         {/* Streak Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/50 text-amber-700 dark:text-amber-300 self-start sm:self-auto">
-          <Flame className="w-4 h-4 text-amber-500 fill-amber-500 animate-pulse" />
+          <Flame className="w-4 h-4 text-amber-500 fill-amber-500" />
           <span className="text-xs font-bold">
             {streak} Day{streak === 1 ? '' : 's'} Streak
           </span>
@@ -98,35 +98,35 @@ export default function ProductivityChart({ productivity, completionRate }) {
           {weeklyActivity.map((item) => (
             <div
               key={item.date}
-              className="group/row flex items-center gap-3 text-xs px-2 py-1 rounded-xl hover:bg-slate-50 dark:hover:bg-dark-750/60 transition-all duration-200"
+              className="group/row flex items-center gap-3 text-xs px-2 py-1 rounded-xl hover:bg-slate-50 dark:hover:bg-dark-700/40 transition-colors duration-150"
             >
               <span
-                className={`w-9 font-semibold transition-colors ${
+                className={`w-10 font-semibold transition-colors ${
                   item.isToday
                     ? 'text-brand-600 dark:text-brand-400 font-bold'
                     : 'text-slate-500 dark:text-slate-400 group-hover/row:text-slate-700 dark:group-hover/row:text-slate-200'
                 }`}
               >
                 {item.day}
-                {item.isToday && <span className="ml-0.5 text-[9px] animate-pulse">•</span>}
+                {item.isToday && <span className="ml-0.5 text-[9px]" aria-hidden="true">•</span>}
               </span>
 
               {/* Progress Bar Track */}
-              <div className="flex-1 bg-slate-100 dark:bg-dark-900/80 rounded-full h-3 p-0.5 relative overflow-hidden border border-slate-200/50 dark:border-slate-800 transition-all duration-200 group-hover/row:h-3.5">
+              <div className="flex-1 bg-slate-100 dark:bg-dark-900/80 rounded-full h-3 p-0.5 relative overflow-hidden border border-slate-200/50 dark:border-slate-800">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${
+                  className={`h-full rounded-full transition-all duration-300 ${
                     item.isToday
-                      ? 'bg-gradient-to-r from-brand-600 to-indigo-500 shadow-glow-brand'
-                      : 'bg-gradient-to-r from-slate-400 to-slate-500 dark:from-slate-600 dark:to-slate-500 group-hover/row:from-brand-500 group-hover/row:to-indigo-400'
+                      ? 'bg-gradient-to-r from-brand-600 to-indigo-500'
+                      : 'bg-slate-400 dark:bg-slate-600 group-hover/row:bg-brand-500'
                   }`}
                   style={{ width: `${Math.max(item.percentage, item.completed > 0 ? 10 : 0)}%` }}
                 />
               </div>
 
               {/* Completion % Label */}
-              <div className="w-16 text-right font-medium">
+              <div className="w-24 text-right font-medium whitespace-nowrap">
                 {item.completed > 0 ? (
-                  <span className="text-slate-700 dark:text-slate-200 group-hover/row:font-semibold">
+                  <span className="text-slate-700 dark:text-slate-200">
                     {item.completed} done ({item.percentage}%)
                   </span>
                 ) : (
