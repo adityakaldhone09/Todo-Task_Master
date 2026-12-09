@@ -9,11 +9,9 @@ export default function QuickAddTask({ onAdd, categories = [] }) {
   const [category, setCategory] = useState(categories[0]?.id || 'personal');
   const [isFocused, setIsFocused] = useState(false);
 
-  useEffect(() => {
-    if (categories.length > 0 && !categories.some((c) => c.id === category)) {
-      setCategory(categories[0].id);
-    }
-  }, [categories, category]);
+  const selectedCategory = categories.some((c) => c.id === category)
+    ? category
+    : categories[0]?.id || 'personal';
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -24,7 +22,7 @@ export default function QuickAddTask({ onAdd, categories = [] }) {
       title: cleanTitle,
       description: '',
       priority,
-      category,
+      category: selectedCategory,
       dueDate: getTodayDateString(),
       dueTime: '',
       tags: [],
@@ -57,14 +55,16 @@ export default function QuickAddTask({ onAdd, categories = [] }) {
           onFocus={() => setIsFocused(true)}
           onBlur={() => setIsFocused(false)}
           placeholder="Quick add a task... (Press Enter to save)"
+          aria-label="Quick add task title"
           className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
         />
 
         <div className="flex items-center gap-2 shrink-0">
           {/* Quick Category Select */}
           <select
-            value={category}
+            value={selectedCategory}
             onChange={(e) => setCategory(e.target.value)}
+            aria-label="Quick add task category"
             className="hidden sm:block text-xs font-medium bg-slate-100 dark:bg-dark-700/60 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none cursor-pointer hover:bg-slate-200/70 transition-colors"
           >
             {categories.map((c) => (
@@ -78,6 +78,7 @@ export default function QuickAddTask({ onAdd, categories = [] }) {
           <select
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
+            aria-label="Quick add task priority"
             className="hidden sm:block text-xs font-medium bg-slate-100 dark:bg-dark-700/60 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none cursor-pointer capitalize hover:bg-slate-200/70 transition-colors"
           >
             {Object.values(PRIORITIES).map((p) => (

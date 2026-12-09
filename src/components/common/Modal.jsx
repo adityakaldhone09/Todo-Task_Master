@@ -62,7 +62,6 @@ export default function Modal({
     };
 
     document.addEventListener('keydown', handleKeyDown);
-    // Prevent background scrolling
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
@@ -102,7 +101,7 @@ export default function Modal({
         <div className="h-1 w-full bg-gradient-to-r from-brand-600 via-indigo-500 to-brand-400" />
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4.5 border-b border-slate-100 dark:border-slate-800">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
           <div>
             <h2 id="modal-title" className="text-lg font-bold text-slate-900 dark:text-white">
               {title}

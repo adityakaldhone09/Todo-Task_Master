@@ -123,6 +123,7 @@ export default function Categories() {
                       onClick={() => openEditModal(cat)}
                       className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-dark-700/60 rounded-lg transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer"
                       title="Edit category"
+                      aria-label={`Edit ${cat.name} category`}
                     >
                       <Edit2 className="w-4 h-4" />
                     </button>
@@ -131,6 +132,7 @@ export default function Categories() {
                       onClick={() => setDeletingCategory(cat)}
                       className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-all duration-200 hover:scale-110 active:scale-90 cursor-pointer"
                       title="Delete category"
+                      aria-label={`Delete ${cat.name} category`}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

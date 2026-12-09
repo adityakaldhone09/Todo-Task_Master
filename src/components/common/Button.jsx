@@ -11,7 +11,7 @@ const VARIANTS = {
 const SIZES = {
   sm: 'px-2.5 py-1.5 text-xs rounded-lg gap-1.5',
   md: 'px-3.5 py-2 text-sm rounded-xl gap-2',
-  lg: 'px-4.5 py-2.5 text-base rounded-xl gap-2.5',
+  lg: 'px-5 py-2.5 text-base rounded-xl gap-2.5',
 };
 
 export default function Button({

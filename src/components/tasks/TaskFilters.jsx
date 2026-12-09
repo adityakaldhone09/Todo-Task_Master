@@ -80,6 +80,7 @@ export default function TaskFilters({
           <select
             value={filters.category}
             onChange={(e) => onCategoryChange(e.target.value)}
+            aria-label="Filter by category"
             className="px-2.5 py-1.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer capitalize"
           >
             <option value="all">All Categories</option>
@@ -97,6 +98,7 @@ export default function TaskFilters({
           <select
             value={filters.priority}
             onChange={(e) => onPriorityChange(e.target.value)}
+            aria-label="Filter by priority"
             className="px-2.5 py-1.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer capitalize"
           >
             <option value="all">All Priorities</option>
@@ -115,6 +117,7 @@ export default function TaskFilters({
           <select
             value={sortBy}
             onChange={(e) => onSortChange(e.target.value)}
+            aria-label="Sort tasks"
             className="px-2.5 py-1.5 bg-white dark:bg-dark-800 border border-slate-200 dark:border-slate-700/80 rounded-xl text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer"
           >
             <option value={SORT_OPTIONS.NEWEST}>Newest First</option>

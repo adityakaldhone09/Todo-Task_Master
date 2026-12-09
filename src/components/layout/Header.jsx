@@ -59,7 +59,14 @@ export default function Header({
         {/* Quick Search Shortcut */}
         <button
           type="button"
-          onClick={() => navigate('/tasks')}
+          onClick={() => {
+            if (location.pathname !== '/tasks') {
+              navigate('/tasks');
+            }
+            requestAnimationFrame(() => {
+              document.getElementById('task-search-input')?.focus();
+            });
+          }}
           className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-dark-800 text-xs text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 border border-slate-200/80 dark:border-slate-700 transition-all cursor-pointer"
         >
           <Search className="w-3.5 h-3.5 text-slate-400" />

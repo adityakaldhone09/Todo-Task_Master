@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   X,
@@ -23,14 +23,29 @@ export default function MobileMenu({
   onToggleTheme,
   onOpenNewTaskModal,
 }) {
+  const drawerRef = useRef(null);
+
   useEffect(() => {
     if (!isOpen) return;
+
     const previouslyFocused = document.activeElement;
+    const drawerEl = drawerRef.current;
+
+    if (drawerEl) {
+      const focusable = drawerEl.querySelectorAll(
+        'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusable.length > 0) {
+        focusable[0].focus();
+      }
+    }
+
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onClose();
       }
     };
+
     document.addEventListener('keydown', handleKeyDown);
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -74,7 +89,10 @@ export default function MobileMenu({
       />
 
       {/* Drawer */}
-      <div className="fixed inset-y-0 left-0 w-72 max-w-[80vw] bg-white dark:bg-dark-850 shadow-2xl flex flex-col z-10 animate-fade-in">
+      <div
+        ref={drawerRef}
+        className="fixed inset-y-0 left-0 w-72 max-w-[80vw] bg-white dark:bg-dark-850 shadow-2xl flex flex-col z-10 animate-fade-in"
+      >
         {/* Header */}
         <div className="p-4 flex items-center justify-between border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2.5">

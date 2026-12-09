@@ -20,13 +20,12 @@ export default function Layout() {
     generate100DemoTasks,
   } = useTasks();
 
+  const navigate = useNavigate();
+  const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [deletingTask, setDeletingTask] = useState(null);
-
-  const navigate = useNavigate();
-  const location = useLocation();
 
   // Global "/" shortcut to focus task search
   useEffect(() => {

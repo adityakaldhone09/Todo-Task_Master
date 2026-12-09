@@ -31,7 +31,8 @@ export default function Dashboard() {
   const { onOpenNewTask, onEditTask, onDeleteTask } = useOutletContext();
 
   // Filter tasks for sections
-  const todayTasks = tasks.filter((t) => !t.completed && isToday(t.dueDate)).slice(0, 5);
+  const allTodayTasks = tasks.filter((t) => !t.completed && isToday(t.dueDate));
+  const todayTasks = allTodayTasks.slice(0, 5);
   const upcomingTasks = tasks
     .filter((t) => !t.completed && t.dueDate && !isToday(t.dueDate) && !isOverdue(t.dueDate, t.dueTime, t.completed))
     .sort((a, b) => (a.dueDate || '').localeCompare(b.dueDate || ''))
@@ -143,7 +144,7 @@ export default function Dashboard() {
               to="/today"
               className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1"
             >
-              <span>View all ({todayTasks.length})</span>
+              <span>View all ({allTodayTasks.length})</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
